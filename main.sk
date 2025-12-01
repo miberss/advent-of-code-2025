@@ -1,0 +1,10 @@
+using reflection
+using for loops
+
+on script load:
+    set {_aocs::*} to scripts in folder "aoc"
+    set {_solutions::*} to {_aocs::*} where ["%input%" contains "main.sk"]
+    set {_inputs::*} to {_aocs::*} where ["%input%" contains "data.sk"]
+    set {_input-functions::*} to {_inputs::*} mapped with [function "input" in script "%input%"]
+    set {_solution-functions::*} to {_solutions::*} mapped with [function "solution" in script "%input%"]
+    broadcast {_solution-functions::*} mapped with [result of (input) with args (result of {_input-functions::%input index%})]

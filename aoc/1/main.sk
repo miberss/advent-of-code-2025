@@ -1,0 +1,27 @@
+using for loops
+
+local function solution(input: string) returns string:
+    set {_instructions::*} to {_input} split by "." without trailing text
+    set {_dial} to 50
+    for {_instruction} in {_instructions::*}:
+        set {_opcode} to first character of {_instruction}
+        set {_operand} to (part of {_instruction} from 2 to length of {_instruction}) parsed as integer
+
+        set {_direction} to -1 if {_opcode} = "L" else 1
+
+        add {_operand} * {_direction} to {_dial}
+
+        set {_dial-was-zero} to {_dial-is-zero}
+        set {_dial-is-zero} to whether mod({_dial}, 100) = 0
+
+        if {_direction} = -1:
+            if {_dial-was-zero} = true:
+                remove 1 from {_solution}
+            if {_dial-is-zero} = true:
+                add 1 to {_solution}
+
+        set {_dial-previous-hundred} to {_dial-current-hundred}
+        set {_dial-current-hundred} to floor({_dial} / 100)
+        add difference between {_dial-previous-hundred} and {_dial-current-hundred} to {_solution}
+
+    return "%{_solution}%"
